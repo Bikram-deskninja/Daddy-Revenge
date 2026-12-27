@@ -1,0 +1,6 @@
+{
+  "name": "Daddy Revenge",
+  "description": "Stylized 2.5D top-down roguelike stealth action-shooter and hack-and-slash campaign to infiltrate a Mafia compound, cross a haunted jungle, and rescue your puppy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

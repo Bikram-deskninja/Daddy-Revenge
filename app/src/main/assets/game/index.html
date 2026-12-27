@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#09131a" />
+  <title>DADDY REVENGE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-root">
+    <!-- Fullscreen Game Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Damage / Storm Vignette -->
+    <div id="vignette-overlay"></div>
+    <div id="rage-screen-glow"></div>
+    <div id="loop-storm-tint"></div>
+
+    <!-- MANDATORY UNSKIPPABLE 4-PANEL BACKSTORY CUTSCENE -->
+    <section id="backstory-screen" class="backstory-screen hidden">
+      <div class="bs-media-wrap">
+        <img id="bs-img" class="bs-img ken-burns" src="story/story_bond.jpg" alt="Backstory Scene" />
+        <div class="bs-vignette"></div>
+      </div>
+      <div class="bs-top">
+        <span class="bs-chapter" id="bs-chapter">CHAPTER I • THE BOND</span>
+        <div class="bs-dots" id="bs-dots"></div>
+      </div>
+      <div class="bs-bottom">
+        <h2 class="bs-title" id="bs-title">HIS ONLY FRIEND</h2>
+        <p class="bs-quote" id="bs-quote">“He had no friends in the world. Only his puppy.”</p>
+        <div class="bs-action-row">
+          <div class="bs-timer-track">
+            <div class="bs-timer-fill" id="bs-timer-fill"></div>
+          </div>
+          <button id="bs-continue-btn" class="btn-primary bs-btn" disabled>
+            <span id="bs-btn-text">WATCH (3s)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANDATORY STEP-BY-STEP "HOW TO PLAY" TUTORIAL (UNSKIPPABLE ON FIRST LAUNCH) -->
+    <section id="tutorial-screen" class="tutorial-screen hidden">
+      <div class="tut-backdrop"></div>
+      <div class="tut-card">
+        <div class="tut-top">
+          <div>
+            <div class="tut-kicker" id="tut-kicker">STEP 1 OF 4 • TRAINING</div>
+            <h2 class="tut-title">HOW TO PLAY</h2>
+          </div>
+          <button id="tut-skip-btn" class="tut-skip-btn hidden" aria-label="Close Tutorial">CLOSE ✕</button>
+        </div>
+
+        <div class="tut-dots" id="tut-dots"></div>
+
+        <div class="tut-stage" id="tut-stage">
+          <div class="tut-step active" data-step="0">
+            <div class="tut-big-viz tut-joy-stage" aria-hidden="true">
+              <div class="tut-phone-frame">
+                <div class="tut-corner-glow">
+                  <span class="tut-corner-arr a1">↙</span>
+                  <div class="tut-mini-pad">
+                    <span class="dir-arr up">▲</span>
+                    <span class="dir-arr down">▼</span>
+                    <span class="dir-arr left">◀</span>
+                    <span class="dir-arr right">▶</span>
+                    <span class="tut-joy-core"></span>
+                  </div>
+                  <span class="tut-mini-lbl">MOVE</span>
+                </div>
+                <span class="tut-center-x">✕ NO CENTER TAP</span>
+              </div>
+            </div>
+            <div class="tut-step-name">1. MOVE — BOTTOM-LEFT PAD</div>
+            <div class="tut-step-desc">Use the permanent transparent joystick in the <strong>bottom-left corner</strong> (or <strong>WASD / Arrow Keys</strong> on desktop). Tapping the center of the screen will not move the boy.</div>
+          </div>
+
+          <div class="tut-step" data-step="1">
+            <div class="tut-big-viz tut-aim-viz-lg" aria-hidden="true">
+              <span class="tut-crosshair-lg">⌖</span>
+              <span class="tut-pulse-ring-lg"></span>
+              <span class="tut-bullet-dot b1"></span>
+              <span class="tut-bullet-dot b2"></span>
+            </div>
+            <div class="tut-step-name">2. AUTO-FIRE ON STOP</div>
+            <div class="tut-step-desc">Release the joystick to stand still—the boy <strong>automatically locks on and fires</strong> at the nearest Mafia guard, boss, or jungle creature.</div>
+          </div>
+
+          <div class="tut-step" data-step="2">
+            <div class="tut-big-viz tut-dash-viz-lg" aria-hidden="true">
+              <span class="tut-ghost g1"></span>
+              <span class="tut-ghost g2"></span>
+              <span class="tut-dash-ico-lg">💨</span>
+              <span class="tut-dodge-tag">INVINCIBLE</span>
+            </div>
+            <div class="tut-step-name">3. DASH / DODGE</div>
+            <div class="tut-step-desc">Tap the green <strong>DASH</strong> button (or quick-swipe / <strong>Space</strong>) to roll cleanly through flying bullets, missiles, and bomb rings with brief invincibility and <strong>+8 Rage</strong> near-miss bonuses.</div>
+          </div>
+
+          <div class="tut-step" data-step="3">
+            <div class="tut-big-viz tut-rage-viz-lg" aria-hidden="true">
+              <span class="tut-slash-ico-lg">🔥</span>
+              <span class="tut-rage-bolt-lg">⚡</span>
+              <span class="tut-combo-chip">3-HIT COMBO</span>
+            </div>
+            <div class="tut-step-name">4. SLASH &amp; SPARTAN RAGE</div>
+            <div class="tut-step-desc">Tap <strong>SLASH</strong> rapidly for fiery 3-hit chain combos that shatter bullets. When your fiery <strong>RAGE</strong> bar fills to 100%, tap <strong>RAGE</strong> for 6 seconds of unstoppable power!</div>
+          </div>
+        </div>
+
+        <div class="tut-action-wrap">
+          <div class="tut-timer-track" id="tut-timer-track">
+            <div class="tut-timer-fill" id="tut-timer-fill"></div>
+          </div>
+          <button id="btn-tut-play" class="btn-primary btn-cta tut-play-btn" disabled>
+            <span class="btn-glow"></span>
+            <span class="btn-text" id="tut-btn-text">READ (3s)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TITLE SCREEN (Uses uploaded key art full-bleed) -->
+    <section id="title-screen" class="screen active">
+      <div class="title-bg"></div>
+      <div class="title-rain-glow"></div>
+      <div class="title-gradient"></div>
+
+      <div class="title-top-bar">
+        <div class="best-badge">
+          <span class="badge-label">BEST RUN</span>
+          <span class="badge-val" id="title-best-val">LVL 1</span>
+          <span class="badge-sub" id="title-loop-val">LOOP 1</span>
+        </div>
+        <div class="top-icon-group">
+          <button id="title-help-btn" class="icon-btn" aria-label="How To Play">?</button>
+          <button id="title-haptic-btn" class="icon-btn" aria-label="Toggle Haptics">
+            <span id="title-haptic-icon">📳</span>
+          </button>
+          <button id="title-sound-btn" class="icon-btn" aria-label="Toggle Sound">
+            <span id="title-sound-icon">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="title-bottom-dock">
+        <div class="title-tagline">INFILTRATE THE SYNDICATE • RESCUE THE PUPPY</div>
+        <button id="btn-play" class="btn-primary btn-cta">
+          <span class="btn-glow"></span>
+          <span class="btn-text">PLAY</span>
+        </button>
+        <div class="title-secondary-row">
+          <button id="btn-armory" class="btn-secondary">
+            <span class="btn-ico">⚔</span>
+            <span>ARMORY</span>
+            <span class="mini-pill" id="armory-count-pill">0/10</span>
+          </button>
+          <button id="btn-story" class="btn-secondary">
+            <span class="btn-ico">🎬</span>
+            <span>STORY REPLAY</span>
+          </button>
+        </div>
+        <div class="streak-strip" id="title-streak-strip">
+          <span>ENDLESS STREAK: <strong id="streak-best-val">0 KILLS</strong></span>
+          <span>BEST LOOP: <strong id="streak-loop-val">1</strong></span>
+        </div>
+        <div class="perk-row" id="title-perk-row"></div>
+      </div>
+    </section>
+
+    <!-- GAMEPLAY HUD -->
+    <section id="hud-layer" class="hidden">
+      <div class="hud-top">
+        <div class="hud-row-1">
+          <div class="hud-vital">
+            <div class="hp-bar-wrap">
+              <div class="hp-bar-fill" id="hud-hp-fill"></div>
+              <div class="shield-bar-fill" id="hud-shield-fill"></div>
+              <span class="hp-bar-text" id="hud-hp-text">100 / 100</span>
+            </div>
+            <div class="xp-bar-wrap">
+              <div class="xp-bar-fill" id="hud-xp-fill"></div>
+              <span class="xp-level-tag" id="hud-lvl-tag">LV 1</span>
+            </div>
+            <div class="rage-bar-wrap">
+              <div class="rage-bar-fill" id="hud-rage-fill"></div>
+              <span class="rage-bar-text" id="hud-rage-text">RAGE 0%</span>
+            </div>
+          </div>
+
+          <div class="hud-center-badge">
+            <div class="floor-name" id="hud-floor-name">FLOOR 1</div>
+            <div class="hud-sub-pills">
+              <span class="stealth-pill stealth" id="hud-stealth-pill">STEALTH</span>
+              <span class="loop-pill hidden" id="hud-loop-pill">LOOP 2</span>
+            </div>
+          </div>
+
+          <div class="hud-right-tools">
+            <div class="coin-chip">
+              <span class="coin-dot"></span>
+              <span id="hud-coins">0</span>
+            </div>
+            <button id="hud-pause-btn" class="hud-mini-btn" aria-label="Pause">❚❚</button>
+          </div>
+        </div>
+
+        <!-- Persistent Journey Distance Meter -->
+        <div class="journey-meter" id="hud-journey">
+          <div class="journey-label" id="journey-start-lbl">ENTRANCE</div>
+          <div class="journey-track">
+            <div class="journey-progress" id="journey-progress-fill"></div>
+            <div class="journey-nodes" id="journey-nodes"></div>
+            <img class="journey-marker-img" id="journey-marker" src="story/boy_determined.jpg" alt="Boy" />
+          </div>
+          <div class="journey-label" id="journey-end-lbl">LAPTOP</div>
+        </div>
+
+        <div class="objective-banner" id="hud-objective">
+          <span class="obj-dot"></span>
+          <span id="hud-objective-text">ELIMINATE SYNDICATE GUARDS</span>
+        </div>
+
+        <div id="combo-badge" class="combo-badge hidden">×2 COMBO!</div>
+      </div>
+
+      <!-- Bottom Virtual Controls -->
+      <div class="hud-controls" id="touch-controls">
+        <div id="joystick-zone" class="joystick-zone" aria-label="Movement Joystick">
+          <div id="joystick-base" class="joystick-base">
+            <span class="joy-tick up" aria-hidden="true">▲</span>
+            <span class="joy-tick down" aria-hidden="true">▼</span>
+            <span class="joy-tick left" aria-hidden="true">◀</span>
+            <span class="joy-tick right" aria-hidden="true">▶</span>
+            <div id="joystick-knob" class="joystick-knob spring"></div>
+          </div>
+          <div class="joy-move-label" id="joystick-hint">MOVE</div>
+        </div>
+
+        <div class="action-dock">
+          <div class="autofire-chip" id="autofire-chip">AUTO-AIM READY</div>
+          <div class="action-buttons">
+            <button id="btn-rage" class="action-btn rage-btn hidden" aria-label="Spartan Rage">
+              <span class="action-ico">🔥</span>
+              <span class="action-lbl" id="rage-btn-lbl">RAGE!</span>
+            </button>
+            <button id="btn-dash" class="action-btn dash-btn" aria-label="Dash Dodge">
+              <svg class="cd-ring" viewBox="0 0 64 64">
+                <circle class="cd-bg" cx="32" cy="32" r="28" />
+                <circle class="cd-fg" id="dash-cd-ring" cx="32" cy="32" r="28" />
+              </svg>
+              <span class="action-ico">💨</span>
+              <span class="action-lbl">DASH</span>
+            </button>
+            <button id="btn-gadget" class="action-btn gadget-btn" aria-label="Special Gadget">
+              <svg class="cd-ring" viewBox="0 0 64 64">
+                <circle class="cd-bg" cx="32" cy="32" r="28" />
+                <circle class="cd-fg" id="gadget-cd-ring" cx="32" cy="32" r="28" />
+              </svg>
+              <span class="action-ico" id="gadget-btn-ico">⚡</span>
+              <span class="action-lbl" id="gadget-btn-lbl">EMP</span>
+            </button>
+            <button id="btn-slash" class="action-btn slash-btn" aria-label="Melee Slash">
+              <svg class="cd-ring" viewBox="0 0 64 64">
+                <circle class="cd-bg" cx="32" cy="32" r="28" />
+                <circle class="cd-fg" id="slash-cd-ring" cx="32" cy="32" r="28" />
+              </svg>
+              <span class="action-ico" id="slash-btn-ico">🔥</span>
+              <span class="action-lbl">SLASH</span>
+              <span class="combo-pips" id="slash-combo-dots"><i></i><i></i><i></i></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boss Health Bar & Nameplate -->
+    <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+      <div class="boss-name-row">
+        <img id="boss-portrait" class="boss-portrait" src="story/daddy_boss.jpg" alt="Boss" />
+        <div class="boss-name" id="boss-name">MARCO — THE IRON ENFORCER</div>
+      </div>
+      <div class="boss-hp-track">
+        <div class="boss-hp-fill" id="boss-hp-fill"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: ARMORY (8 AD-UNLOCKABLE WEAPONS & ULTIMATES) -->
+    <div id="armory-modal" class="modal hidden">
+      <div class="modal-card armory-card">
+        <div class="modal-header">
+          <div>
+            <div class="modal-kicker">TACTICAL ARSENAL</div>
+            <h2 class="modal-title">ARMORY (10)</h2>
+          </div>
+          <button class="close-btn" data-close="armory-modal" aria-label="Close">✕</button>
+        </div>
+        <p class="modal-sub">Watch a short rewarded ad to unlock weapons &amp; ultimates permanently. Tap EQUIP to switch anytime.</p>
+        <div id="armory-grid" class="armory-grid"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: LEVEL-UP / FLOOR CLEAR 3-CARD POWERUP DRAFT -->
+    <div id="draft-modal" class="modal hidden">
+      <div class="modal-card draft-card">
+        <div class="draft-kicker" id="draft-kicker">LEVEL UP!</div>
+        <h2 class="modal-title">CHOOSE AN UPGRADE</h2>
+        <div id="draft-cards" class="draft-grid"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: SUPPLY DROP CRATE (PRE-BOSS AD OFFER) -->
+    <div id="supply-modal" class="modal hidden">
+      <div class="modal-card supply-card">
+        <div class="modal-kicker amber">SUPPLY DROP CRATE</div>
+        <h2 class="modal-title" id="supply-weapon-name">DUAL PLASMA PISTOLS</h2>
+        <div class="supply-ico" id="supply-weapon-ico">🔫</div>
+        <p class="modal-sub" id="supply-weapon-desc">Boss ahead! Unlock &amp; equip this tactical upgrade permanently.</p>
+        <button id="btn-supply-ad" class="btn-primary btn-amber">WATCH AD TO UNLOCK</button>
+        <button id="btn-supply-skip" class="btn-ghost">CONTINUE WITHOUT</button>
+      </div>
+    </div>
+
+    <!-- MODAL: POST-MISSION VICTORY CUTSCENE (WITH REAL STORY IMAGE + PUPPY MOOD PROGRESSION) -->
+    <div id="cutscene-modal" class="modal hidden">
+      <div class="modal-card cutscene-card">
+        <div class="cs-hero-wrap">
+          <img id="cutscene-hero-img" class="cs-hero-img" src="story/story_infiltrate.jpg" alt="Mission Scene" />
+          <div class="cs-hero-grad"></div>
+          <div class="cs-hero-badge" id="cutscene-kicker">FLOOR CLEARED</div>
+        </div>
+        <h2 class="modal-title" id="cutscene-title">ENTRANCE SECURED</h2>
+
+        <!-- Puppy Emotional Progression Card -->
+        <div class="puppy-mood-card">
+          <img id="puppy-mood-img" class="puppy-mood-img" src="story/puppy_sad.jpg" alt="Puppy" />
+          <div class="puppy-mood-info">
+            <div class="pm-kicker" id="puppy-mood-label">PUPPY STATUS: SCARED</div>
+            <div class="pm-note" id="puppy-mood-note">Huddled beneath the cold rain…</div>
+          </div>
+        </div>
+
+        <div class="cutscene-journey">
+          <div class="cj-labels">
+            <span id="cj-start">ENTRANCE</span>
+            <span id="cj-end">LAPTOP</span>
+          </div>
+          <div class="cj-track">
+            <div class="cj-fill" id="cj-fill"></div>
+            <img class="cj-avatar-img" id="cj-avatar" src="story/boy_determined.jpg" alt="Boy" />
+          </div>
+          <div class="cj-dist" id="cj-dist">1 / 5</div>
+        </div>
+
+        <p class="cutscene-text" id="cutscene-text"></p>
+        <button id="btn-cutscene-next" class="btn-primary">NEXT MISSION</button>
+      </div>
+    </div>
+
+    <!-- MODAL: PAUSE -->
+    <div id="pause-modal" class="modal hidden">
+      <div class="modal-card pause-card">
+        <div class="modal-kicker">TACTICAL HOLD</div>
+        <h2 class="modal-title">PAUSED</h2>
+        <div class="pause-stats" id="pause-stats"></div>
+        <button id="btn-resume" class="btn-primary">RESUME MISSION</button>
+        <button id="btn-pause-armory" class="btn-secondary modal-full-btn">OPEN ARMORY</button>
+        <button id="btn-pause-sound" class="btn-secondary modal-full-btn">SOUND: ON</button>
+        <button id="btn-pause-haptic" class="btn-secondary modal-full-btn">HAPTICS: ON</button>
+        <button id="btn-quit-title" class="btn-ghost">QUIT TO TITLE</button>
+      </div>
+    </div>
+
+    <!-- DEDICATED LEVEL 5 VICTORY CUTSCENE: PUPPY COORDINATES FOUND! -->
+    <div id="gps-victory-modal" class="gps-victory-screen hidden">
+      <div class="gps-bg-wrap">
+        <img id="gps-hero-img" class="gps-hero-img ken-burns-gps" src="story/level5_gps_victory.jpg" alt="Boy finds Jungle GPS Coordinates" />
+        <div class="gps-bg-vignette"></div>
+        <div class="gps-confetti-layer" id="gps-confetti-layer"></div>
+      </div>
+      <div class="gps-content">
+        <div class="gps-holo-badge">
+          <span class="gps-dot"></span>
+          <span>JUNGLE GPS COORDINATES FOUND!</span>
+        </div>
+        <h2 class="gps-title">DADDY’S EMPIRE WIPED!</h2>
+        <div class="gps-route-strip">
+          <span class="gps-node-tag">💻 LAPTOP DESTROYED</span>
+          <span class="gps-arrow-pulse">━━➤</span>
+          <span class="gps-node-tag puppy-tag">🐶 FOREST CLEARING</span>
+        </div>
+        <p class="gps-sub">The Syndicate Warden has fallen and Daddy’s secret laptop is smashed! Tears of joy fill the boy’s eyes—his puppy’s exact forest location is locked in.</p>
+        <button id="btn-gps-continue" class="btn-primary btn-cta gps-cta">
+          <span class="btn-glow"></span>
+          <span class="btn-text">ENTER THE JUNGLE →</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL: 1ST DEATH (REVIVE 1x) -->
+    <div id="revive-modal" class="modal hidden">
+      <div class="modal-card danger-card">
+        <div class="cs-portrait-row">
+          <img src="story/boy_determined.jpg" class="fail-portrait" alt="Boy" />
+          <div>
+            <div class="modal-kicker red">CRITICAL ALERT</div>
+            <h2 class="modal-title">FALLEN!</h2>
+          </div>
+        </div>
+        <p class="modal-sub">Watch 1 short ad to <strong>Revive with full HP &amp; 4s invincible shield</strong> and keep all your upgrades?</p>
+        <button id="btn-revive-ad" class="btn-primary btn-red">WATCH AD TO REVIVE (1×)</button>
+        <button id="btn-give-up" class="btn-ghost">GIVE UP</button>
+      </div>
+    </div>
+
+    <!-- MODAL: 2ND DEATH (NO AD BUTTON — PERMADEATH RESET) -->
+    <div id="gameover-modal" class="modal hidden">
+      <div class="modal-card danger-card">
+        <div class="cs-portrait-row">
+          <img src="story/daddy_boss.jpg" class="fail-portrait" alt="Daddy Boss" />
+          <div>
+            <div class="modal-kicker red">SYNDICATE SECURED</div>
+            <h2 class="modal-title">MISSION FAILED</h2>
+          </div>
+        </div>
+        <p class="modal-sub">Returning to <strong>Level 1</strong>. Your Best Run, Endless Streak, and unlocked Armory weapons stay saved.</p>
+        <div class="go-summary" id="go-summary"></div>
+        <button id="btn-retry-l1" class="btn-primary">RETRY FROM LEVEL 1</button>
+        <button id="btn-go-title" class="btn-ghost">RETURN TO TITLE</button>
+      </div>
+    </div>
+
+    <!-- MODAL: VICTORY, GRANDPARENTS' ENDING & ENDLESS LOOP UNLOCK -->
+    <div id="ending-modal" class="modal hidden">
+      <div class="modal-card ending-card">
+        <div class="cs-hero-wrap">
+          <img id="ending-img" class="cs-hero-img ken-burns-slow" src="story/story_bond.jpg" alt="Ending Scene" />
+          <div class="cs-hero-grad"></div>
+          <div class="cs-hero-badge amber-bg" id="ending-kicker">RESCUE COMPLETE</div>
+        </div>
+        <div class="ending-avatar-row">
+          <img id="ending-avatar" class="ending-avatar-img" src="story/puppy_happy.jpg" alt="Character" />
+          <h2 class="modal-title" id="ending-title">PUPPY SAVED!</h2>
+        </div>
+        <p class="ending-text" id="ending-text"></p>
+        <div id="ending-cliffhanger" class="cliffhanger-banner hidden">
+          <div class="ch-badge">SEQUEL TEASE</div>
+          <div class="ch-title">DADDY REVENGE 2: COMING SOON</div>
+          <div class="ch-sub">THIS TIME, THE DOG RESCUES THE BOY.</div>
+        </div>
+        <button id="btn-ending-next" class="btn-primary btn-amber">NEXT</button>
+        <button id="btn-ending-loop" class="btn-secondary modal-full-btn hidden">ENTER LOOP 2 (ESCALATED) ∞</button>
+      </div>
+    </div>
+
+    <!-- SIMULATED REWARDED AD OVERLAY (Unity Ads Ready Hook) -->
+    <div id="ad-overlay" class="modal hidden">
+      <div class="modal-card ad-card">
+        <div class="ad-top-row">
+          <span class="ad-tag">REWARDED SPONSOR</span>
+          <span class="ad-timer" id="ad-timer">3s</span>
+        </div>
+        <div class="ad-visual">
+          <div class="ad-pulse"></div>
+          <div class="ad-logo">DR</div>
+          <div class="ad-copy">Supplying Tactical Gear…</div>
+        </div>
+        <div class="ad-progress-track">
+          <div class="ad-progress-fill" id="ad-progress-fill"></div>
+        </div>
+        <div class="ad-foot">Keep watching to claim your reward</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="biomes.js"></script>
+  <script src="audio.js"></script>
+  <script src="renderer.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
