@@ -39,7 +39,7 @@ import com.example.ui.theme.MyApplicationTheme
 
 class MainActivity : ComponentActivity() {
 
-  private var gameWebView: WebView? = null
+ var gameWebView: WebView? = null
 
   @SuppressLint("SetJavaScriptEnabled")
   override fun onCreate(savedInstanceState: Bundle?) {
@@ -219,9 +219,9 @@ private class AndroidBridge(private val context: Context) {
                               }
             }
 
-                                                                                    })
-                                                            }
+                                                                                    
+                                                            
                                             
                               
-            }
+            
 }
