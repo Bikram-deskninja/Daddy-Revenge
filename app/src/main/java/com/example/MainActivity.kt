@@ -189,6 +189,39 @@ private class AndroidBridge(private val context: Context) {
   fun saveProgress(json: String) {
     if (json.length <= 4096) {
       prefs.edit().putString("save_json", json).apply()
-    }
-  }
+    }  }
+        @JavascriptInterface
+            fun showRewardedAd() {
+                      val activity = context as? MainActivity ?: return
+                              activity.runOnUiThread {
+                                            UnityAds.show(activity, "Rewarded_Android", object : IUnityAdsShowListener {
+                                                              override fun onUnityAdsShowFailure(placementId: String, error: UnityAds.UnityAdsShowError, message: String) {
+                                                                                    UnityAds.load("Rewarded_Android", object : IUnityAdsLoadListener {
+                                                                                                              override fun onUnityAdsAdLoaded(id: String) {}
+                                                                                                                                      override fun onUnityAdsFailedToLoad(id: String, err: UnityAds.UnityAdsLoadError, msg: String) {}
+                                                                                    })
+                                                              }
+                                                                              override fun onUnityAdsShowStart(placementId: String) {}
+                                                                                              override fun onUnityAdsShowClick(placementId: String) {}
+                                                                                                              override fun onUnityAdsShowComplete(placementId: String, state: UnityAds.UnityAdsShowCompletionState) {
+                                                                                                                                    if (state == UnityAds.UnityAdsShowCompletionState.COMPLETED) {
+                                                                                                                                                              activity.gameWebView?.evaluateJavascript(
+                                                                                                                                                                                            "if(window.onRewardedAdComplete) window.onRewardedAdComplete();",
+                                                                                                                                                                                                                        null
+                                                                                                                                                              )
+                                                                                                                                    }
+                                                                                                                                                        UnityAds.load("Rewarded_Android", object : IUnityAdsLoadListener {
+                                                                                                                                                                                  override fun onUnityAdsAdLoaded(id: String) {}
+                                                                                                                                                                                                          override fun onUnityAdsFailedToLoad(id: String, err: UnityAds.UnityAdsLoadError, msg: String) {}
+                                                                                                                                                        })
+                                                                                                              }
+                                            })
+                              }
+            }
+
+                                                                                    })
+                                                            }
+                                            
+                              
+            }
 }
