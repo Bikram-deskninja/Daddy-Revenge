@@ -53,10 +53,8 @@ class MainActivity : ComponentActivity() {
           }
               override fun onInitializationFailed(error: UnityAds.UnityAdsInitializationError, message: String) {}
     })
-    
-                    })
-          }
-    })
+
+                    
     enableEdgeToEdge(
       statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
       navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
