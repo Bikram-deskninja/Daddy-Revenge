@@ -68,6 +68,7 @@
     if (game.mode === "playing") game.mode = "ad";
 
     if (window.AndroidBridge && typeof window.AndroidBridge.showRewardedAd === "function") {
+      window.onRewardedAdComplete = () => window.__onNativeAdResult(true);
       window.__onNativeAdResult = (ok) => {
         adActive = false;
         if (game.mode === "ad") game.mode = prevMode;
