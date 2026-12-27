@@ -31,6 +31,10 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.example.ui.theme.DeepSlate
+import com.unity3d.ads.IUnityAdsInitializationListener
+import com.unity3d.ads.IUnityAdsLoadListener
+import com.unity3d.ads.IUnityAdsShowListener
+import com.unity3d.ads.UnityAds
 import com.example.ui.theme.MyApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -40,6 +44,19 @@ class MainActivity : ComponentActivity() {
   @SuppressLint("SetJavaScriptEnabled")
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
+    UnityAds.initialize(applicationContext, "800561705", true, object : IUnityAdsInitializationListener {
+          override fun onInitializationComplete() {
+                    UnityAds.load("Rewarded_Android", object : IUnityAdsLoadListener {
+                                  override fun onUnityAdsAdLoaded(placementId: String) {}
+                                              override fun onUnityAdsFailedToLoad(placementId: String, error: UnityAds.UnityAdsLoadError, message: String) {}
+                    })
+          }
+              override fun onInitializationFailed(error: UnityAds.UnityAdsInitializationError, message: String) {}
+    })
+    
+                    })
+          }
+    })
     enableEdgeToEdge(
       statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
       navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
